@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Find required packages
-find_package(Boost 1.75 REQUIRED COMPONENTS system thread coroutine)
+find_package(Boost 1.74 REQUIRED COMPONENTS system thread)
 find_package(Threads REQUIRED)
 
 # Main server executable
@@ -22,7 +22,6 @@ target_include_directories(hello_server PRIVATE
 target_link_libraries(hello_server PRIVATE
     Boost::system
     Boost::thread
-    Boost::coroutine
     Threads::Threads
 )
 
