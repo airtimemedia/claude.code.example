@@ -18,15 +18,27 @@ A simple HTTP server implementation using Boost.Beast with C++20 coroutines (co_
 
 ## Building
 
+### Local Build
 ```bash
 mkdir build
 cd build
 cmake ..
 make
+# Or use the convenience script:
+./build.sh
+```
+
+### Docker Build
+```bash
+# Build Docker image
+docker build -t hello-world-server:latest .
+# Or use Make:
+make build
 ```
 
 ## Running the Server
 
+### Local Execution
 ```bash
 # Default port 8080
 ./hello_server
@@ -35,8 +47,21 @@ make
 ./hello_server 3000
 ```
 
+### Docker Execution
+```bash
+# Using Docker directly
+docker run -p 8080:8080 hello-world-server:latest server
+
+# Using Docker Compose
+docker compose up hello-server
+
+# Using Make
+make run
+```
+
 ## Running Tests
 
+### Local Tests
 First, start the server in one terminal:
 ```bash
 ./hello_server
@@ -44,9 +69,16 @@ First, start the server in one terminal:
 
 Then run the integration tests in another terminal:
 ```bash
-make run_tests
-# or
-./integration_tests
+cd build && ./integration_tests
+```
+
+### Docker Tests
+```bash
+# Run all tests in Docker (server starts automatically)
+docker run --rm hello-world-server:latest test
+
+# Using Make
+make test
 ```
 
 ## API
@@ -67,11 +99,25 @@ curl http://localhost:8080/test
 .
 ├── CMakeLists.txt
 ├── README.md
+├── Dockerfile              # Multi-stage Docker build
+├── docker-compose.yml      # Container orchestration
+├── docker-entrypoint.sh    # Container entry script
+├── run-tests.sh           # Automated test runner
+├── Makefile               # Build and run shortcuts
+├── build.sh               # Local build script
 ├── include/
-│   └── server.hpp
+│   └── server.hpp         # Server class definition
 ├── src/
-│   ├── main.cpp
-│   └── server.cpp
+│   ├── main.cpp          # Application entry point
+│   └── server.cpp        # Server implementation with co_await
 └── tests/
-    └── integration_test.cpp
+    └── integration_test.cpp  # Integration test suite
 ```
+
+## Docker Features
+
+- **Multi-stage build**: Optimized image size with separate builder and runtime stages
+- **Automated testing**: Run complete test suite in isolated container
+- **Health checks**: Built-in health monitoring for production deployments
+- **Docker Compose**: Easy container management with service definitions
+- **Make targets**: Convenient commands for common operations
