@@ -18,6 +18,19 @@ services:
       retries: 3
       start_period: 5s
 
+  hello-server-tunnel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    command: tunnel
+    container_name: hello-world-tunnel
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    environment:
+      - TUNNEL_METRICS_PORT=9090
+
   test-runner:
     build:
       context: .

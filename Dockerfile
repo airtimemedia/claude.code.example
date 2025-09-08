@@ -31,11 +31,15 @@ RUN mkdir build && cd build \
 # Runtime stage
 FROM ubuntu:22.04 AS runtime
 
-# Install runtime dependencies
+# Install runtime dependencies and cloudflared
 RUN apt-get update && apt-get install -y \
     libboost-system1.74.0 \
     libboost-thread1.74.0 \
     curl \
+    wget \
+    && wget -q https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64.deb \
+    && dpkg -i cloudflared-linux-arm64.deb \
+    && rm cloudflared-linux-arm64.deb \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -44,12 +48,13 @@ WORKDIR /app
 COPY --from=builder /app/build/hello_server /app/
 COPY --from=builder /app/build/integration_tests /app/
 
-# Copy test scripts
+# Copy scripts
 COPY docker-entrypoint.sh /app/
 COPY run-tests.sh /app/
+COPY run-with-tunnel.sh /app/
 
 # Make scripts executable
-RUN chmod +x /app/docker-entrypoint.sh /app/run-tests.sh
+RUN chmod +x /app/docker-entrypoint.sh /app/run-tests.sh /app/run-with-tunnel.sh
 
 # Expose server port
 EXPOSE 8080

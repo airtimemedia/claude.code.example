@@ -15,6 +15,12 @@ run: ## Run server in Docker container
 test: ## Run integration tests in Docker
 	docker compose --profile test up test-runner
 
+tunnel: ## Run server with Cloudflare Tunnel (public URL)
+	docker compose --profile tunnel up hello-server-tunnel
+
+tunnel-direct: ## Run server with tunnel using Docker directly
+	docker run --rm -it hello-world-server:latest tunnel
+
 stop: ## Stop all containers
 	docker compose down
 
