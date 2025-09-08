@@ -120,4 +120,30 @@ curl http://localhost:8080/test
 - **Automated testing**: Run complete test suite in isolated container
 - **Health checks**: Built-in health monitoring for production deployments
 - **Docker Compose**: Easy container management with service definitions
+- **Cloudflare Tunnel**: Expose local server with public HTTPS URL
 - **Make targets**: Convenient commands for common operations
+
+## Cloudflare Tunnel Support
+
+The Docker image includes Cloudflare Tunnel (cloudflared) for exposing your local server to the internet with a public HTTPS URL.
+
+### Running with Tunnel
+
+```bash
+# Using Make
+make tunnel-direct
+
+# Using Docker directly
+docker run --rm -it hello-world-server:latest tunnel
+
+# Using Docker Compose
+make tunnel
+```
+
+When running with tunnel mode, the server will:
+1. Start the hello world server locally
+2. Create a Cloudflare Tunnel with a public URL
+3. Display the public HTTPS URL (e.g., https://your-tunnel.trycloudflare.com)
+4. Route all traffic from the public URL to your local server
+
+**Note**: The trycloudflare.com URLs are temporary and for testing only. For production use, set up a named tunnel with your Cloudflare account.
