@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  hello-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    ports:
+      - "8080:8080"
+    command: server
+    container_name: hello-world-server
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    command: test
+    container_name: hello-world-tests
+    depends_on:
+      - hello-server
+    network_mode: "host"
+    profiles:
+      - test
