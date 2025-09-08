@@ -10,23 +10,23 @@ build: ## Build Docker image
 	docker build -t hello-world-server:latest .
 
 run: ## Run server in Docker container
-	docker-compose up -d hello-server
+	docker compose up -d hello-server
 
 test: ## Run integration tests in Docker
-	docker-compose --profile test up test-runner
+	docker compose --profile test up test-runner
 
 stop: ## Stop all containers
-	docker-compose down
+	docker compose down
 
 clean: ## Clean up containers and images
-	docker-compose down -v
+	docker compose down -v
 	docker rmi hello-world-server:latest || true
 
 logs: ## Show server logs
-	docker-compose logs -f hello-server
+	docker compose logs -f hello-server
 
 shell: ## Open shell in running container
-	docker-compose exec hello-server /bin/bash
+	docker compose exec hello-server /bin/bash
 
 build-local: ## Build project locally
 	./build.sh
